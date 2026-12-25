@@ -1,6 +1,8 @@
 name: Codegen
 
 on:
+  push:
+    branches: [evidence]
   workflow_call:
 
 permissions:

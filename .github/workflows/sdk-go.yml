@@ -1,6 +1,8 @@
 name: Go SDK
 
 on:
+  push:
+    branches: [evidence]
   workflow_call:
 
 jobs:

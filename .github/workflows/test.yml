@@ -1,6 +1,8 @@
 name: Tests
 
 on:
+  push:
+    branches: [evidence]
   workflow_call:
     secrets:
       # Declared so callers can pass this one secret explicitly instead of
@@ -19,7 +21,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-8cores-32gb]
+        os: [ubuntu-latest]
       fail-fast: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
