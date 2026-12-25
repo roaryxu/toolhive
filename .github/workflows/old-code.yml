@@ -1,0 +1,16 @@
+name: New tests on the old code
+
+on:
+  push:
+    branches: [evidence-old-code]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./pkg/registry/... ./pkg/llm/... ./pkg/api/v1/... 2>&1 | grep -v -E '^(ok|\?) ' | tail -400
+      - run: go vet ./pkg/auth/tokensource/ 2>&1 | tail -20
